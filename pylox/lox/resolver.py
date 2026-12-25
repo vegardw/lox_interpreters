@@ -50,7 +50,7 @@ class Resolver(ExprVisitor,StmtVisitor):
         self.scopes[-1][name.lexeme] = True
 
     def visit_variable_expr(self, expr: VariableExpr) -> None:
-        if len(self.scopes) > 0 and self.scopes[-1][expr.name.lexeme] == False:
+        if len(self.scopes) > 0 and self.scopes[-1].get(expr.name.lexeme) is False:
             resolver_error(expr.name, "Can't read local variable in its own initializer.")
         self.resolve_local(expr, expr.name)
 
